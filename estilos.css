@@ -124,8 +124,6 @@ th, td { padding: .3rem .55rem; text-align: left; border-bottom: 1px solid var(-
 .profile { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
 .profile dt { color: var(--muted); font-size: .8rem; }
 .profile dd { margin: 0; font: 1.65rem var(--heading); }
-.callout { margin-block: 1.75rem; background: var(--panel); border-left: 2px solid var(--gold); padding: 1.25rem 1.5rem; }
-.callout p { margin-bottom: 0; }
 .victory-heading { margin-top: 2rem; }
 .score-section { display: grid; grid-template-columns: .75fr 1.25fr; gap: 1.75rem clamp(2rem, 7vw, 5rem); align-items: start; }
 .score-section form { padding: 1.5rem; border: 1px solid var(--line); background: var(--panel); }
@@ -168,7 +166,7 @@ th, td { padding: .3rem .55rem; text-align: left; border-bottom: 1px solid var(-
   h1 { font-size: 37pt; text-shadow: none; }
   h2 { font-size: 23pt; }
   .subtitle, .rules p, .prose { color: var(--text); }
-  .map-card, .objective, .turns li, .callout, .rules article { break-inside: avoid; }
+  .map-card, .objective, .turns li, .rules article { break-inside: avoid; }
   .map-card { padding: .55rem; }
   .map-key li { grid-template-columns: 1.8rem 1fr; }
   .table-map { width: 100px; color: white; print-color-adjust: exact; }
