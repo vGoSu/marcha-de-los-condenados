@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#11181e">
   <meta name="description" content="Relato, mapa y reglamento de El invierno de Falkenheim, una megabatalla narrativa de Warhammer: The Old World.">
   <title>La Marcha de los Condenados · El invierno de Falkenheim</title>
-  <link rel="stylesheet" href="estilos.css?v=2">
+  <link rel="stylesheet" href="estilos.css?v=3">
   <script src="marcador.js" defer></script>
 </head>
 <body>
@@ -141,83 +141,170 @@
         <div><p class="eyebrow">Reglamento del escenario</p><h2>Cómo se juega</h2></div>
         <button id="print" class="button secondary" type="button" hidden>Imprimir reglamento</button>
       </div>
-      <ol class="turns">
-        <li><span>Turno 1</span><strong>Avanza la Gran Horda</strong><p>El portal permanece inactivo. La fuente y la torre funcionan desde el comienzo.</p></li>
-        <li><span>Desde el turno 2</span><strong>Se abre la brecha</strong><p>El Caos tira para invocar al comienzo de sus movimientos restantes mientras queden unidades en la reserva demoníaca.</p></li>
-        <li><span>Turno 3</span><strong>Emboscada del Orden</strong><p>Hasta 1.500 puntos entran por el único extremo elegido antes del despliegue.</p></li>
-        <li><span>Hasta la ronda 6</span><strong>Se decide Falkenheim</strong><p>En la última ronda completa, registrad el estado de los objetivos y el control de la torre.</p></li>
-      </ol>
-      <div class="rules">
-        <article id="regla-emboscada">
-          <h3>Ejércitos y despliegue</h3>
-          <p>Repartid <strong>10.000 puntos por bando</strong> entre los jugadores. Cada contingente respeta los límites de su lista. Acordad las facciones, el orden de despliegue y la hora límite con el árbitro antes de empezar. El borrador plantea 7.000 puntos en el frente del Caos y 3.000 en el flanqueo.</p>
-          <p>Antes del despliegue, el Orden declara su reserva de hasta <strong>1.500 puntos</strong>, incluidos en sus 10.000, y elige uno de los dos extremos cortos del brazo de la T. Ninguna unidad ajena a la emboscada puede ocupar en ningún momento la franja de 30 cm de ese extremo. En el turno 3 del Orden, toda la emboscada entra automáticamente por ese mismo borde, respetando las restricciones de entrada de refuerzos. Las unidades que entren no pueden cargar ese turno.</p>
+      <nav class="rules-nav" aria-label="Índice del reglamento">
+        <a href="#preparacion">Despliegue</a>
+        <a href="#cronologia">Turnos</a>
+        <a href="#reglas-bandos">Bandos</a>
+        <a href="#reglas-objetivos">Objetivos</a>
+        <a href="#fin-batalla">Puntuación</a>
+      </nav>
+
+      <section id="preparacion" class="rules-section">
+        <h3>Ejércitos y despliegue</h3>
+        <div class="rules">
+          <div>
+            <h4>Composición</h4>
+            <p>Repartid <strong>10.000 puntos por bando</strong> entre los jugadores. Cada contingente respeta los límites de su lista. El reparto orientativo del Caos es de 7.000 puntos en el frente y 3.000 en el flanqueo.</p>
+          </div>
+          <div>
+            <h4>Colocación en mesa</h4>
+            <p>Las fuerzas principales se enfrentan en el tramo vertical de la T. La segunda fuerza del Caos despliega en el brazo horizontal. El Orden separa su <a href="#regla-emboscada">reserva de emboscada</a>. Acordad las facciones, el orden de despliegue y la hora límite con el árbitro.</p>
+            <a href="#despliegue">Ver el mapa de despliegue</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="cronologia" class="rules-section">
+        <h3>Secuencia de la batalla</h3>
+        <ol class="turns">
+          <li><span>Turno 1</span><strong>Comienza el avance</strong><p>Se aplican el aura de la Fuente y los efectos de la Torre.</p></li>
+          <li><span>Desde el turno 2 del Caos</span><strong>Invocaciones del portal</strong><p>Tirad al comienzo de los movimientos restantes mientras el portal siga activo y queden demonios en reserva.</p></li>
+          <li><span>Turno 3 del Orden</span><strong>Entra la emboscada</strong><p>Hasta 1.500 puntos llegan por el extremo elegido en el despliegue.</p></li>
+          <li><span>Última ronda completa</span><strong>Se puntúan los objetivos</strong><p>Comprobad el estado del Portal y la Fuente y calculad el control de la Torre.</p></li>
+        </ol>
+      </section>
+
+      <section id="reglas-bandos" class="rules-section">
+        <h3>Reglas de cada bando</h3>
+        <div class="rules">
+          <article id="regla-horda" class="rule-panel portal-color">
+            <h4>La Gran Horda</h4>
+            <h5>Combate y disparo entre aliados</h5>
+            <p>Una unidad obtiene el beneficio de su ejército si está a <strong>6″ o menos</strong> de una unidad amiga de otro ejército de la Horda.</p>
+            <ul>
+              <li><strong>Guerreros del Caos.</strong> Repiten los resultados naturales de <strong>1 para impactar</strong>.</li>
+              <li><strong>Demás ejércitos de la Horda.</strong> Obtienen <strong>+1 para herir</strong>.</li>
+            </ul>
+            <p>Mientras una unidad se beneficie de esta regla, sufre <strong>−1 al Liderazgo</strong>. Los beneficios excluyen los ataques de personajes y sus monturas y las tiradas de hechizos.</p>
+            <h5>Mando y magia de apoyo</h5>
+            <p>Los personajes solo se unen a unidades de su facción. Cada facción usa su propia Presencia Inspiradora y los beneficios de su propio portaestandarte de batalla. Los hechizos de apoyo pueden beneficiar a cualquier facción amiga si el hechizo lo permite.</p>
+          </article>
+          <article id="regla-orden" class="rule-panel spring-color">
+            <h4>La Última Alianza</h4>
+            <h5>Portaestandartes de batalla</h5>
+            <p>Las unidades del Orden dentro del alcance habitual de un portaestandarte de batalla amigo pueden usar su <em>Hold Your Ground!</em>, aunque sea de otra facción.</p>
+            <h5>Mando y magia de apoyo</h5>
+            <p>Los contingentes del Orden cuentan como amigos para hechizos de apoyo, bendiciones y habilidades dirigidas a unidades amigas, según las restricciones de cada efecto. Los personajes solo se unen a unidades de su facción. Cada contingente usa su propia Presencia Inspiradora y los efectos de sus estandartes mágicos.</p>
+            <h5 id="regla-emboscada">Emboscada del turno 3</h5>
+            <ol>
+              <li>Antes del despliegue, el Orden declara qué unidades reserva. Hasta <strong>1.500 puntos</strong> de sus 10.000 pueden formar la emboscada.</li>
+              <li>El Orden elige <strong>uno de los dos extremos cortos</strong> del brazo de la T. Su franja de <strong>30 cm</strong> queda reservada durante toda la batalla para las unidades de la emboscada.</li>
+              <li>En el turno 3 del Orden, toda la reserva entra automáticamente por ese extremo, según las restricciones de entrada de refuerzos. Las unidades que entran no pueden cargar ese turno.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="reglas-objetivos" class="rules-section objective-rules">
+        <h3>Reglas de los objetivos</h3>
+        <article id="regla-portal" class="rule-panel portal-color">
+          <div class="rule-header">
+            <h4>Portal del Caos</h4>
+            <dl class="profile">
+              <div><dt>Resistencia</dt><dd>7</dd></div>
+              <div><dt>Heridas</dt><dd>10</dd></div>
+              <div><dt>Salvación especial</dt><dd>5+</dd></div>
+            </dl>
+          </div>
+          <div class="rules">
+            <div>
+              <h5>Cómo destruir el portal</h5>
+              <p>El portal es inmóvil, indesmoralizable e inmune a psicología.</p>
+              <ol>
+                <li>Atácalo en combate cuerpo a cuerpo con una unidad del Orden. Sus ataques contra el portal impactan automáticamente.</li>
+                <li>Tira para herir contra <strong>Resistencia 7</strong>. El portal aplica su <strong>salvación especial de 5+</strong>. Las Heridas perdidas se acumulan durante toda la batalla.</li>
+                <li>Al perder su última Herida, el portal se destruye, cesan las invocaciones y el Orden gana el punto.</li>
+              </ol>
+              <h5>Represalia del portal</h5>
+              <p>Resuelve primero todos los ataques de la unidad contra el portal. <strong>Después de sus ataques</strong>, esa unidad sufre <strong>1D3 heridas</strong>, una sola vez por ronda de combate. Estas heridas ignoran la armadura y solo permiten salvaciones especiales y de Regeneración.</p>
+            </div>
+            <div>
+              <h5>Cómo invocar demonios</h5>
+              <p>Desde el turno 2 del Caos, al comienzo de los movimientos restantes, tira 1D3 si el portal sigue activo y quedan unidades en la reserva demoníaca. Aplica solo el modificador del hechicero amigo de mayor nivel a 6″ o menos del portal que no esté huyendo.</p>
+              <table>
+                <caption>Capacidad por turno del Caos</caption>
+                <thead><tr><th scope="col">Hechicero cercano</th><th scope="col">Unidades</th></tr></thead>
+                <tbody><tr><td>Ninguno</td><td>1D3</td></tr><tr><td>Nivel 1 o 2</td><td>1D3 + 1</td></tr><tr><td>Nivel 3 o 4</td><td>1D3 + 2</td></tr></tbody>
+              </table>
+              <p>Solo entran unidades de <strong>Demonios del Caos</strong> de la reserva. Coloca cada una <strong>completamente a 30 cm o menos del portal</strong> y al menos a 1″ del enemigo. Si no cabe legalmente, se queda en reserva. Las unidades que entran no pueden cargar ese turno.</p>
+              <p>Cada unidad demoníaca puede invocarse una sola vez. Las unidades destruidas no vuelven a la reserva. Cuando entra la última unidad de la reserva, terminan las invocaciones.</p>
+            </div>
+          </div>
         </article>
-        <article id="regla-horda">
-          <h3>La Gran Horda</h3>
-          <p>Una unidad de la Gran Horda situada a <strong>6″ o menos</strong> de una unidad amiga de otro ejército de la Horda obtiene el beneficio que corresponda a su ejército en disparo y combate.</p>
-          <ul>
-            <li><strong>Guerreros del Caos.</strong> Pueden repetir los resultados naturales de <strong>1 para impactar</strong>.</li>
-            <li><strong>Los demás ejércitos de la Horda.</strong> Obtienen <strong>+1 para herir</strong>.</li>
-          </ul>
-          <p>Mientras una unidad se beneficie de esta regla, sufre <strong>−1 al Liderazgo</strong>. Los beneficios excluyen los ataques de personajes y sus monturas, y las tiradas de hechizos.</p>
-          <p>Los personajes no se unen a unidades de otra facción ni comparten Presencia Inspiradora o los beneficios del portaestandarte de batalla con ellas.</p>
-          <p>Los hechizos de apoyo pueden beneficiar a unidades amigas de cualquier facción de la Horda, respetando las restricciones de cada hechizo.</p>
+        <article id="regla-perfiles" class="rule-panel spring-color">
+          <div class="rule-header">
+            <h4>Fuente de la Vida</h4>
+            <dl class="profile">
+              <div><dt>Resistencia</dt><dd>7</dd></div>
+              <div><dt>Heridas</dt><dd>10</dd></div>
+              <div><dt>Salvación especial</dt><dd>4+</dd></div>
+            </dl>
+          </div>
+          <div class="rules">
+            <div>
+              <h5>Cómo destruir la fuente</h5>
+              <p>La fuente es inmóvil, indesmoralizable e inmune a psicología.</p>
+              <ol>
+                <li>Atácala en combate cuerpo a cuerpo con una unidad del Caos. Sus ataques contra la fuente impactan automáticamente.</li>
+                <li>Tira para herir contra <strong>Resistencia 7</strong>. La fuente aplica su <strong>salvación especial de 4+</strong>. Las Heridas perdidas se acumulan durante toda la batalla.</li>
+                <li>Al perder su última Herida, la fuente se destruye, su aura desaparece y el Caos gana el punto.</li>
+              </ol>
+            </div>
+            <div>
+              <h5>Aura de Regeneración</h5>
+              <p>Mientras la fuente siga en pie, las unidades del Orden a <strong>30 cm o menos</strong> tienen <strong>Regeneración (6+)</strong>. Si ya tienen Regeneración, usan la mejor salvación.</p>
+            </div>
+          </div>
         </article>
-        <article>
-          <h3>La Última Alianza</h3>
-          <p>Los contingentes del Orden cuentan como amigos a efectos de hechizos de apoyo, bendiciones y habilidades que beneficien a unidades amigas, respetando las restricciones de cada efecto.</p>
-          <p>Los portaestandartes de batalla comparten los beneficios de <em>Hold Your Ground!</em> con otras facciones del Orden dentro de su alcance habitual. Los personajes solo se unen a unidades de su facción. Cada contingente conserva su propia Presencia Inspiradora y los efectos de sus estandartes mágicos.</p>
+        <article id="regla-torre" class="rule-panel tower-color">
+          <div class="rule-header">
+            <h4>Torre de los Ocho Vientos</h4>
+            <p>Terreno impasable e indestructible</p>
+          </div>
+          <div class="rules">
+            <div>
+              <h5 id="control-torre">Cómo controlar la torre</h5>
+              <ol>
+                <li>Al terminar la última ronda completa, mide desde el borde de la torre hasta el punto más cercano de cada unidad. Cuenta si está a <strong>30 cm o menos</strong>.</li>
+                <li>Suma la <strong>Potencia de Unidad actual</strong> de esas unidades por bando. Incluye las trabadas en combate y excluye las que estén huyendo.</li>
+                <li>La suma mayor controla la torre y gana <strong>1 punto</strong>. Si las sumas coinciden, la torre queda disputada y el punto queda sin asignar.</li>
+              </ol>
+              <p>Una unidad del Caos con Potencia de Unidad 18 supera a dos del Orden con Potencia 7 y 5. El Caos controla la torre por 18 a 12.</p>
+            </div>
+            <div>
+              <h5>Vientos de la Magia</h5>
+              <p>Los hechiceros de ambos bandos a <strong>30 cm o menos</strong> de la torre pueden repetir un dado por tirada de lanzamiento y deben conservar el nuevo resultado.</p>
+              <p>Durante toda la batalla se usa exclusivamente la <strong>nueva tabla de disfunciones</strong>. Si un hechicero a esa distancia sufre una disfunción al lanzar o dispersar, resta <strong>3</strong> a su tirada. Usa el resultado mínimo de la tabla si el total queda por debajo de ese mínimo.</p>
+            </div>
+          </div>
         </article>
-        <article id="regla-portal">
-          <h3>Portal del Caos</h3>
-          <dl class="profile">
-            <div><dt>Resistencia</dt><dd>7</dd></div>
-            <div><dt>Heridas</dt><dd>10</dd></div>
-            <div><dt>Salvación especial</dt><dd>5+</dd></div>
-          </dl>
-          <h4>Cómo destruir el portal</h4>
-          <p>El portal es inmóvil, indesmoralizable e inmune a psicología. El Orden solo puede dañarlo en combate cuerpo a cuerpo. Los ataques impactan automáticamente. Tira para herir contra su Resistencia 7 y resuelve su salvación especial de 5+. Las Heridas perdidas se acumulan durante toda la batalla. Al perder la última, el portal se destruye, cesan las invocaciones y el Orden gana el punto.</p>
-          <p><strong>Represalia del portal.</strong> Resuelve primero todos los ataques de cada unidad contra el portal. Después, esa unidad sufre <strong>1D3 heridas</strong>, una sola vez por ronda de combate. Estas heridas ignoran la armadura y solo permiten salvaciones especiales y de Regeneración.</p>
-          <h4>Invocaciones</h4>
-          <p>Al comienzo de los movimientos restantes de cada turno del Caos, desde el turno 2, tira 1D3 si el portal sigue activo y quedan unidades en la reserva demoníaca. Aplica el modificador del hechicero amigo de mayor nivel a 6″ o menos del portal que no esté huyendo. Los modificadores no se suman.</p>
-          <table>
-            <caption>Capacidad por turno del Caos</caption>
-            <thead><tr><th scope="col">Hechicero cercano</th><th scope="col">Unidades</th></tr></thead>
-            <tbody><tr><td>Ninguno</td><td>1D3</td></tr><tr><td>Nivel 1 o 2</td><td>1D3 + 1</td></tr><tr><td>Nivel 3 o 4</td><td>1D3 + 2</td></tr></tbody>
-          </table>
-          <p>Solo pueden invocarse unidades de <strong>Demonios del Caos</strong> de la reserva demoníaca. Sitúa cada unidad invocada <strong>completamente a 30 cm o menos del portal</strong> y al menos a 1″ del enemigo. Las unidades invocadas no pueden cargar ese turno. Si no caben legalmente, se quedan en reserva.</p>
-          <p>Cada unidad del ejército demoníaco puede invocarse una sola vez. Las unidades destruidas no vuelven a la reserva. Cuando se haya desplegado todo el ejército demoníaco, el portal deja de invocar durante el resto de la partida.</p>
-        </article>
-        <article id="regla-perfiles">
-          <h3>Fuente de la Vida</h3>
-          <dl class="profile">
-            <div><dt>Resistencia</dt><dd>7</dd></div>
-            <div><dt>Heridas</dt><dd>10</dd></div>
-            <div><dt>Salvación especial</dt><dd>4+</dd></div>
-          </dl>
-          <h4>Cómo destruir la fuente</h4>
-          <p>La fuente es inmóvil, indesmoralizable e inmune a psicología. El Caos solo puede dañarla en combate cuerpo a cuerpo. Los ataques impactan automáticamente. Tira para herir contra su Resistencia 7 y resuelve su salvación especial de 4+. Las Heridas perdidas se acumulan durante toda la batalla. Al perder la última, la fuente se destruye, su aura desaparece y el Caos gana el punto.</p>
-          <h4>Aura de Regeneración</h4>
-          <p>Mientras la fuente siga en pie, las unidades del Orden a 30 cm o menos tienen <strong>Regeneración (6+)</strong>. Si ya tienen Regeneración, usan la mejor salvación.</p>
-        </article>
-        <article id="regla-torre">
-          <h3>Torre de los Ocho Vientos</h3>
-          <p>La torre es terreno impasable e indestructible.</p>
-          <h4 id="control-torre">Cómo controlar la torre</h4>
-          <ol>
-            <li>Al terminar la última ronda completa, mide desde el borde de la torre hasta el punto más cercano de cada unidad. La unidad entra en el recuento si está a <strong>30 cm o menos</strong>.</li>
-            <li>Suma la <strong>Potencia de Unidad actual</strong> de las unidades de cada bando que entren en el recuento. Incluye las trabadas en combate y excluye las que estén huyendo.</li>
-            <li>El bando con la suma mayor controla la torre y gana <strong>1 punto</strong>. Si las sumas coinciden, la torre queda disputada y el punto queda sin asignar.</li>
-          </ol>
-          <p>Por ejemplo, una unidad del Caos con Potencia de Unidad 18 supera a dos del Orden con Potencia 7 y 5. El Caos controla la torre por 18 a 12.</p>
-          <h4>Vientos de la Magia</h4>
-          <p>Los hechiceros de ambos bandos a 30 cm o menos de la torre pueden repetir un dado por tirada de lanzamiento y deben conservar el nuevo resultado. Si sufren una disfunción al lanzar o dispersar, aplican <strong>−3</strong> a la tirada en la tabla. Si quedan por debajo de su mínimo, usan el resultado mínimo.</p>
-          <p>Durante toda la batalla se usa exclusivamente la <strong>nueva tabla de disfunciones</strong>, tanto al lanzar hechizos como al dispersarlos.</p>
-        </article>
-      </div>
-      <h3 class="victory-heading">Fin de la batalla</h3>
-      <p>Jugad hasta seis rondas completas. Si os quedáis sin tiempo, puntuad tras la última ronda jugada por ambos bandos. Cada objetivo vale un punto y gana el bando que consiga al menos dos. Un 1–1 con la torre disputada es empate. Falkenheim forma parte del relato y la escenografía.</p>
+      </section>
+
+      <section id="fin-batalla" class="rules-section">
+        <h3>Puntuación y fin de la batalla</h3>
+        <p>Jugad hasta seis rondas completas. Si se alcanza la hora límite, puntuad tras la última ronda jugada por ambos bandos. Cada objetivo vale <strong>1 punto</strong>.</p>
+        <table>
+          <caption>Asignación de los puntos</caption>
+          <thead><tr><th scope="col">Objetivo</th><th scope="col">Punto para el Caos</th><th scope="col">Punto para el Orden</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Portal del Caos</th><td>Sigue abierto</td><td>Destruido</td></tr>
+            <tr><th scope="row">Fuente de la Vida</th><td>Destruida</td><td>Sigue intacta</td></tr>
+            <tr><th scope="row">Torre de los Ocho Vientos</th><td colspan="2">El bando con mayor Potencia de Unidad. En caso de empate, queda disputada.</td></tr>
+          </tbody>
+        </table>
+        <p>Gana el bando que consiga <strong>al menos 2 puntos</strong>. Un 1–1 con la torre disputada es empate. Falkenheim forma parte del relato y la escenografía.</p>
+        <a href="#marcador">Registrar el resultado</a>
+      </section>
     </section>
 
     <section id="marcador" class="section score-section">

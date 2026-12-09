@@ -108,23 +108,39 @@ figcaption { margin-top: 1rem; color: var(--muted); font-size: .83rem; }
 .point-rule { width: 100%; margin-top: auto; margin-bottom: 0; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .92rem; }
 .point-rule strong { color: var(--accent); }
 
-.turns { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; margin: 2rem 0; list-style: none; border-block: 1px solid var(--line); }
+.rules-nav { margin-top: 1.25rem; padding-block: .85rem; gap: .4rem; border-block: 1px solid var(--line); }
+.rules-nav a { padding: .32rem .75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; }
+.rules-nav a:hover { border-color: var(--gold); }
+.rules-section { margin-top: clamp(2.4rem, 5vw, 4rem); }
+.rules-section h3 { margin-bottom: 1.15rem; }
+.rules-section h4 { margin: 0; font: 1.3rem/1.2 var(--heading); }
+.turns { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; margin: 1.1rem 0; list-style: none; border-block: 1px solid var(--line); }
 .turns li { padding: 1rem; }
 .turns li:first-child { padding-left: 0; }
 .turns li + li { border-left: 1px solid var(--line); }
 .turns span, .turns strong { display: block; }
 .turns span { margin-bottom: .3rem; color: var(--gold); font-size: .81rem; }
 .turns p { margin: .35rem 0 0; color: var(--muted); font-size: .89rem; }
-.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem clamp(1.8rem, 6vw, 4rem); }
-.rules article { border-bottom: 1px solid var(--line); }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
 .rules p { color: #d6dfdf; }
+.rule-panel { padding: clamp(1rem, 3vw, 1.5rem); background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--accent, var(--line)); }
+.rule-panel h4 { color: var(--accent, var(--text)); font-size: 1.65rem; }
+.rule-panel h5 { margin: 1.15rem 0 .42rem; font-size: 1rem; line-height: 1.3; }
+.rule-panel h5[id] { scroll-margin-top: 1.4rem; }
+.rule-panel h5 + p, .rule-panel .rules h5:first-child { margin-top: 0; }
+.rule-panel ul, .rule-panel ol { padding-left: 1.3rem; margin-block: .55rem .85rem; }
+.rule-panel li + li { margin-top: .35rem; }
+.rule-panel p:last-child { margin-bottom: 0; }
+.objective-rules .rule-panel + .rule-panel { margin-top: 1rem; }
+.rule-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 1.15rem; padding-bottom: .85rem; }
+.rule-header .profile, .rule-header p { margin: 0; }
+.rule-header p { color: var(--muted); font-size: .88rem; }
 table { width: 100%; border-collapse: collapse; font-size: .91rem; }
 caption { text-align: left; color: var(--muted); font-size: .82rem; }
 th, td { padding: .3rem .55rem; text-align: left; border-bottom: 1px solid var(--line); }
 .profile { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
 .profile dt { color: var(--muted); font-size: .8rem; }
 .profile dd { margin: 0; font: 1.65rem var(--heading); }
-.victory-heading { margin-top: 2rem; }
 .score-section { display: grid; grid-template-columns: .75fr 1.25fr; gap: 1.75rem clamp(2rem, 7vw, 5rem); align-items: start; }
 .score-section form { padding: 1.5rem; border: 1px solid var(--line); background: var(--panel); }
 .score-fields { display: grid; gap: .85rem; }
@@ -159,14 +175,16 @@ th, td { padding: .3rem .55rem; text-align: left; border-bottom: 1px solid var(-
 @media print {
   :root { color-scheme: light; --background: #fff; --panel: #fff; --panel-deep: #fff; --text: #141414; --muted: #404040; --line: #bbb; --gold: #664a19; --portal: #734369; --spring: #285d5f; }
   body { font-size: 10pt; }
-  .topbar, .hero-actions, .skip, .button, .score-section, .footer a, .objective a, .battle-art, .map-thumb, .objective-art { display: none; }
+  .topbar, .hero-actions, .skip, .button, .score-section, .footer a, .objective a, .battle-art, .map-thumb, .objective-art, .rules-nav { display: none; }
   .masthead { background: white; }
   .wrap { width: 100%; }
   .hero, .section { padding-block: 1.1rem; }
   h1 { font-size: 37pt; text-shadow: none; }
   h2 { font-size: 23pt; }
   .subtitle, .rules p, .prose { color: var(--text); }
-  .map-card, .objective, .turns li, .rules article { break-inside: avoid; }
+  .map-card, .objective, .turns li, .rule-panel { break-inside: avoid; }
+  .rules-section { margin-top: 1.25rem; }
+  .rule-panel { padding: .65rem; }
   .map-card { padding: .55rem; }
   .map-key li { grid-template-columns: 1.8rem 1fr; }
   .table-map { width: 100px; color: white; print-color-adjust: exact; }
